@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/app.css';
+---
+
+<Base
+  title="Danny Orders — لوحة إدارة الطلبات"
+  description="إدارة طلبات واتساب لمحلك: الطلبات، الحالات، العملاء، والملخص اليومي."
+  noindex={true}
+>
+  <div id="app-root">
+    <div class="app-boot">
+      <div style="display:grid;gap:12px;width:100%;max-width:420px">
+        <div class="skeleton" style="height:28px;width:45%"></div>
+        <div class="skeleton" style="height:110px"></div>
+        <div class="skeleton" style="height:110px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    import '../../app/main.tsx';
+  </script>
+</Base>

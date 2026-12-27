@@ -1,0 +1,142 @@
+---
+const socials = [
+  { href: 'https://www.linkedin.com/in/youssefdanny/', label: 'LinkedIn', path: 'M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z' },
+  { href: 'https://www.instagram.com/danny.hub.eg/', label: 'Instagram', path: 'M12 2.2c-2.7 0-3 .01-4.05.06-1.05.05-1.77.22-2.4.46-.65.25-1.2.59-1.75 1.14-.55.55-.89 1.1-1.14 1.75-.24.63-.41 1.35-.46 2.4C2.21 9 2.2 9.3 2.2 12s.01 3 .06 4.05c.05 1.05.22 1.77.46 2.4.25.65.59 1.2 1.14 1.75.55.55 1.1.89 1.75 1.14.63.24 1.35.41 2.4.46 1.05.05 1.35.06 4.05.06s3-.01 4.05-.06c1.05-.05 1.77-.22 2.4-.46.65-.25 1.2-.59 1.75-1.14.55-.55.89-1.1 1.14-1.75.24-.63.41-1.35.46-2.4.05-1.05.06-1.35.06-4.05s-.01-3-.06-4.05c-.05-1.05-.22-1.77-.46-2.4a4.9 4.9 0 0 0-1.14-1.75 4.9 4.9 0 0 0-1.75-1.14c-.63-.24-1.35-.41-2.4-.46C15 2.21 14.7 2.2 12 2.2Zm0 1.8c2.65 0 2.96.01 4 .06.87.04 1.34.18 1.65.31.42.16.72.35 1.03.66.31.31.5.61.66 1.03.13.31.27.78.31 1.65.05 1.04.06 1.35.06 4s-.01 2.96-.06 4c-.04.87-.18 1.34-.31 1.65-.16.42-.35.72-.66 1.03-.31.31-.61.5-1.03.66-.31.13-.78.27-1.65.31-1.04.05-1.35.06-4 .06s-2.96-.01-4-.06c-.87-.04-1.34-.18-1.65-.31a2.8 2.8 0 0 1-1.03-.66 2.8 2.8 0 0 1-.66-1.03c-.13-.31-.27-.78-.31-1.65-.05-1.04-.06-1.35-.06-4s.01-2.96.06-4c.04-.87.18-1.34.31-1.65.16-.42.35-.72.66-1.03.31-.31.61-.5 1.03-.66.31-.13.78-.27 1.65-.31 1.04-.05 1.35-.06 4-.06Zm0 3.07a4.93 4.93 0 1 0 0 9.86 4.93 4.93 0 0 0 0-9.86Zm0 8.13a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm6.28-8.33a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0Z' },
+  { href: 'https://www.facebook.com/danny.hub.eg/', label: 'Facebook', path: 'M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.45 2.91h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94z' },
+  { href: 'https://x.com/dannyhubhq', label: 'X', path: 'M17.53 3h3.02l-6.6 7.54L21.75 21h-5.9l-4.62-6.04L5.94 21H2.92l7.06-8.07L2.25 3h6.05l4.18 5.52L17.53 3zm-1.06 16.2h1.67L7.6 4.72H5.8l10.67 14.48z' },
+];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Danny Orders">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="var(--ink)"></rect>
+            <path d="M10.5 8.5h6.1c4.7 0 8 3.2 8 7.5s-3.3 7.5-8 7.5h-6.1z" fill="var(--bg)"></path>
+            <rect x="13.9" y="12" width="2.1" height="8" fill="var(--ink)"></rect>
+          </svg>
+          <span class="brand-name">Danny <strong>Orders</strong></span>
+        </a>
+        <p>
+          أداة بتنظّم طلبات واتساب لأصحاب الصفحات والمحلات الصغيرة في مصر: طلبات مرتبة، حالات واضحة،
+          وملخص يومي بدل السكرين شوتات.
+        </p>
+        <p class="footer-loc">منتج من DannyHub — Alexandria, Egypt</p>
+        <ul class="footer-social">
+          {socials.map((social) => (
+            <li>
+              <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} title={social.label}>
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+                  <path d={social.path}></path>
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <nav class="footer-col" aria-label="المنتج">
+        <h2>المنتج</h2>
+        <ul>
+          <li><a href="/#features">المميزات</a></li>
+          <li><a href="/#how">كيف يعمل</a></li>
+          <li><a href="/#faq">الأسئلة الشائعة</a></li>
+          <li><a href="/signup">ابدأ مجانًا</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="الشركة">
+        <h2>الشركة</h2>
+        <ul>
+          <li><a href="https://dannyhub.cc.cd/">DannyHub</a></li>
+          <li><a href="https://dannyhub.cc.cd/about.html">عن الشركة</a></li>
+          <li><a href="https://dannyhub.cc.cd/contact.html">تواصل معنا</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="قانوني">
+        <h2>قانوني</h2>
+        <ul>
+          <li><a href="/privacy">سياسة الخصوصية</a></li>
+          <li><a href="/terms">شروط الاستخدام</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2>تواصل</h2>
+        <ul>
+          <li><a href="mailto:hello@dannyhub.cc.cd" dir="ltr">hello@dannyhub.cc.cd</a></li>
+          <li><span>Alexandria, Egypt</span></li>
+          <li><a href="/login">تسجيل الدخول</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Danny Orders — منتج من DannyHub. كل الحقوق محفوظة.</p>
+      <a href="#top" class="to-top">
+        لفوق
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 13V3"></path><path d="M3.5 7.5 8 3l4.5 4.5"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+    padding: 56px 0 28px;
+    margin-top: 72px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); }
+  .brand-name { font-size: 16.5px; font-weight: 500; }
+  .brand-name strong { font-weight: 700; }
+  .footer-brand p { color: var(--muted); font-size: 14px; line-height: 1.8; margin-top: 14px; max-width: 34ch; }
+  .footer-loc { color: var(--ink-soft) !important; font-weight: 500; font-size: 13px !important; }
+  .footer-social { display: flex; gap: 8px; margin-top: 16px; }
+  .footer-social a {
+    display: grid;
+    place-items: center;
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--body);
+  }
+  .footer-social a:hover { color: var(--ink); border-color: var(--muted); }
+  .footer-col h2 { font-size: 13px; color: var(--ink); margin-bottom: 12px; font-weight: 700; }
+  .footer-col ul { display: flex; flex-direction: column; gap: 9px; }
+  .footer-col a, .footer-col span { color: var(--muted); font-size: 14px; }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .footer-bottom p { color: var(--muted); font-size: 13px; }
+  .to-top { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 13px; }
+  .to-top:hover { color: var(--ink); }
+
+  @media (max-width: 980px) {
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .site-footer { padding-top: 40px; }
+  }
+</style>

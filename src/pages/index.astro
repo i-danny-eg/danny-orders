@@ -1,0 +1,582 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { iconSvg } from '../lib/icon';
+import {
+  BadgeCheck,
+  BarChart3,
+  CheckCircle2,
+  ClipboardList,
+  Download,
+  FileSpreadsheet,
+  Filter,
+  LayoutDashboard,
+  MessageCircle,
+  Package,
+  Plus,
+  Search,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Users,
+  XCircle,
+} from 'lucide-react';
+
+const features = [
+  {
+    icon: Plus,
+    title: 'إضافة طلب في ثواني',
+    text: 'اسم العميل، رقمه، المنتج، الكمية، السعر، الشحن، العنوان، والمحافظة في فورم واحد. الإجمالي بيتحسب لوحده من غير آلة حاسبة.',
+  },
+  {
+    icon: ClipboardList,
+    title: 'حالات واضحة لكل طلب',
+    text: 'جديد، تم التأكيد، اتشحن، اتسلم، اتلغى. تغيير الحالة بضغطة واحدة، وتعديل أو حذف أي طلب في أي وقت.',
+  },
+  {
+    icon: MessageCircle,
+    title: 'رسالة تأكيد على واتساب',
+    text: 'جنب كل طلب زرار بيفتح شات العميل برسالة جاهزة فيها تفاصيل الطلب والإجمالي. انت بس بتضغط إرسال.',
+  },
+  {
+    icon: Search,
+    title: 'بحث وفلترة',
+    text: 'دوّر باسم العميل أو رقم موبايله، وفلتر بالحالة أو بتاريخ معيّن، ووصل للطلب اللي بتدور عليه في لحظة.',
+  },
+  {
+    icon: BarChart3,
+    title: 'ملخص يومي بيحدّث نفسه',
+    text: 'طلبات النهاردة، مبيعات النهاردة والشهر، الطلبات اللي لسه محتاجة تأكيد، وعدد الملغي. كله من غير ما تحسب حاجة.',
+  },
+  {
+    icon: Users,
+    title: 'صفحة عملاء تلقائية',
+    text: 'كل عميل بيتجمع لوحده من الطلبات، بعدد طلباته وإجمالي مشترياته وآخر طلب. مفيدة للتكرار والعروض.',
+  },
+  {
+    icon: FileSpreadsheet,
+    title: 'تصدير Excel',
+    text: 'نزّل كل الطلبات في ملف Excel جاهز للحسابات أو للمحاسب، بنفس الفلاتر اللي مختارها.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'كل محل معزول تمامًا',
+    text: 'كل محل بيشوف طلباته وعملاءه بس. مفيش محل يقدر يشوف بيانات محل تاني، ولا بالغلط.',
+  },
+];
+
+const problems = [
+  'الطلب بييجي وسط عشرين رسالة، وبيتوه بين الاستفسارات.',
+  'السكرين شوت مش دفتر حسابات: مفيش إجمالي، ومفيش حالة، ومفيش بحث.',
+  'آخر اليوم مش عارف مبيعاتك كام، ولا كام طلب لسه محتاج تأكيد.',
+];
+
+const fixes = [
+  'كل طلب بيتسجل في سطر واحد بكل تفاصيله، ومعاه رقم ثابت.',
+  'الإجمالي والحالة والملاحظات محسوبين ومظبوطين، وبتبحث فيهم في ثانية.',
+  'الملخص قدامك على طول: النهاردة، الشهر، والمحتاج تأكيد.',
+];
+
+const steps = [
+  {
+    icon: BadgeCheck,
+    title: 'اعمل حساب محلك',
+    text: 'اسم المحل وإيميل وكلمة مرور. من غير كارت بنكي ومن غير تركيب أي حاجة على جهازك.',
+  },
+  {
+    icon: Package,
+    title: 'ضيف طلباتك',
+    text: 'سجّل كل طلب زي ما العميل بعته على واتساب: المنتج، الكمية، السعر، الشحن، والعنوان.',
+  },
+  {
+    icon: LayoutDashboard,
+    title: 'تابع وابعت التأكيد',
+    text: 'غيّر حالة الطلب، ابعت رسالة التأكيد بضغطة، وتابع مبيعاتك من الملخص.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'محتاج كارت بنكي أو اشتراك مدفوع؟',
+    a: 'لأ. النسخة الحالية مجانية للبدء، وبتعمل حسابك بالإيميل وكلمة مرور بس.',
+  },
+  {
+    q: 'بيشتغل على الموبايل؟',
+    a: 'أيوه، التطبيق متظبط للموبايل أولًا وبيتثبت على الشاشة الرئيسية كتطبيق (PWA)، وبيشتغل كمان على التابلت والكمبيوتر.',
+  },
+  {
+    q: 'هل بيرد على العملاء لوحده؟',
+    a: 'لأ، ومش بيتبعت أي رسالة من غير علمك. زرار واتساب بيفتح شات العميل برسالة تأكيد جاهزة، وانت اللي بتضغط إرسال من واتساب.',
+  },
+  {
+    q: 'بيانات محلي مين يشوفها؟',
+    a: 'محلك بس. كل حساب معزول عن التاني، والبيانات متخزنة في قاعدة بيانات على Cloudflare، ومحدش من فريق DannyHub بيبص على طلباتك.',
+  },
+  {
+    q: 'ينفع أصدّر بياناتي؟',
+    a: 'أيوه، من صفحة الطلبات بتنزّل ملف Excel فيه كل الطلبات أو الطلبات المفلترة بس.',
+  },
+  {
+    q: 'نسيت كلمة المرور، أعمل إيه؟',
+    a: 'كلّمنا على hello@dannyhub.cc.cd من نفس إيميل الحساب وهنساعدك ترجع لحسابك.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Danny Orders',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'ar',
+  description:
+    'أداة ويب بتنظّم طلبات واتساب لأصحاب المحلات والصفحات الصغيرة في مصر: طلبات، حالات، عملاء، وملخص مبيعات.',
+  publisher: { '@type': 'Organization', name: 'DannyHub', url: 'https://dannyhub.cc.cd/' },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EGP' },
+};
+---
+
+<Base
+  title="Danny Orders — نظّم طلبات واتساب لمحلك"
+  description="Danny Orders أداة عربية لتنظيم طلبات واتساب للمحلات والصفحات الصغيرة: طلبات مرتبة، حالات، رسالة تأكيد جاهزة، ملخص مبيعات، وتصدير Excel."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <div id="top"></div>
+  <Header />
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <Sparkles size={15} />
+            منتج من DannyHub
+          </span>
+          <h1>طلبات واتساب مش هتضيع تاني.</h1>
+          <p class="hero-lead">
+            Danny Orders بيحوّل رسايل واتساب المبعثرة لطلبات مرتبة: بيانات العميل، المنتج، الإجمالي، وحالة كل
+            طلب. من متصفح الموبايل، من غير تركيب أي حاجة.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="/signup">
+              ابدأ مجانًا
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3"></path><path d="M3.5 7.5 8 3l4.5 4.5"></path></svg>
+            </a>
+            <a class="btn btn-outline btn-lg" href="#how">اعرف إزاي بيشتغل</a>
+          </div>
+          <ul class="hero-points">
+            <li><CheckCircle2 size={16} /> مجاني للبدء</li>
+            <li><CheckCircle2 size={16} /> بدون كارت بنكي</li>
+            <li><Smartphone size={16} /> بيتثبت كتطبيق على الموبايل</li>
+          </ul>
+        </div>
+
+        <div class="hero-preview">
+          <div class="browser-frame">
+            <div class="browser-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <em>orders.dannyhub.cc.cd/app</em>
+            </div>
+            <img
+              src="/app-preview-1.png"
+              width="1280"
+              height="720"
+              alt="شاشة Danny Orders: ملخص طلبات ومبيعات المحل"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="hero-float" aria-hidden="true">
+            <span class="hero-float-icon"><MessageCircle size={16} /></span>
+            <div>
+              <strong>رسالة تأكيد جاهزة</strong>
+              <span>بضغطة واحدة لكل طلب</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="problem">
+      <div class="container">
+        <header class="section-head">
+          <h2>الطلب بييجي على واتساب، وبعدها بيبدأ يتوه.</h2>
+          <p>المشكلة مش في واتساب نفسه، المشكلة إن مفيش مكان بيلم الطلبات ويحسبها.</p>
+        </header>
+
+        <div class="compare">
+          <div class="compare-col compare-before">
+            <h3><XCircle size={18} /> من غير Danny Orders</h3>
+            <ul>
+              {problems.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+          <div class="compare-col compare-after">
+            <h3><CheckCircle2 size={18} /> مع Danny Orders</h3>
+            <ul>
+              {fixes.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <header class="section-head">
+          <h2>كل اللي محتاجه لمحلك، في مكان واحد.</h2>
+          <p>مش ميزات زيادة. الحاجات اللي بتفرق فعلًا في شغل الطلبات اليومي.</p>
+        </header>
+
+        <div class="features">
+          {features.map((feature) => (
+            <article class="feature">
+              <span class="feature-icon"><Fragment set:html={iconSvg(feature.icon, 20)} /></span>
+              <h3>{feature.title}</h3>
+              <p>{feature.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="how">
+      <div class="container">
+        <header class="section-head">
+          <h2>تلات خطوات، وأول طلب مسجّل.</h2>
+          <p>من غير تدريب ومن غير دليل استخدام. أول دخول فيه شرح سريع جوّه التطبيق.</p>
+        </header>
+
+        <ol class="steps">
+          {steps.map((step, index) => (
+            <li class="step">
+              <span class="step-num">{String(index + 1).padStart(2, '0')}</span>
+              <span class="step-icon"><Fragment set:html={iconSvg(step.icon, 22)} /></span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="preview">
+      <div class="container preview-grid">
+        <div class="preview-copy">
+          <h2>شوفه قبل ما تسجّل.</h2>
+          <p>
+            كل اللي هتشتغل عليه في شاشة واحدة: الملخص فوق، الطلبات في النص، وزرار الطلب الجديد في متناول
+            إيدك. نفس الشكل على الموبايل والكمبيوتر، ووضع ليلي مريح للعين.
+          </p>
+          <ul class="preview-list">
+            <li><Filter size={16} /> فلترة بالحالة والتاريخ في ثانية</li>
+            <li><Download size={16} /> تصدير Excel بنفس الفلاتر</li>
+            <li><Users size={16} /> عملاء بيتجمعوا لوحدهم</li>
+          </ul>
+          <a class="btn btn-primary" href="/signup">جرّبه دلوقتي</a>
+        </div>
+        <div class="preview-shot">
+          <img
+            src="/app-preview-mobile-1.png"
+            width="390"
+            height="844"
+            alt="شاشة الطلبات على الموبايل"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="faq">
+      <div class="container faq-wrap">
+        <header class="section-head section-head-start">
+          <h2>أسئلة بتتكرر.</h2>
+          <p>لو سؤالك مش هنا، ابعتلنا على <a href="mailto:hello@dannyhub.cc.cd" dir="ltr">hello@dannyhub.cc.cd</a>.</p>
+        </header>
+
+        <div class="faq-list">
+          {faqs.map((faq) => (
+            <details class="faq">
+              <summary>{faq.q}</summary>
+              <p>{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div>
+          <h2>ابدأ دلوقتي، ومجاني.</h2>
+          <p>حساب محلك في دقيقة، وأول طلب مسجّل في أقل من دقيقة كمان.</p>
+        </div>
+        <a class="btn btn-lg cta-btn" href="/signup">
+          ابدأ مجانًا
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3"></path><path d="M3.5 7.5 8 3l4.5 4.5"></path></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  .hero { padding: 56px 0 72px; }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.02fr 1.08fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .hero h1 {
+    margin-top: 18px;
+    font-size: clamp(34px, 4.6vw, 54px);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+  .hero-lead {
+    margin-top: 18px;
+    font-size: 17.5px;
+    line-height: 1.85;
+    color: var(--body);
+    max-width: 46ch;
+  }
+  .hero-actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .hero-points {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  .hero-points li { display: inline-flex; align-items: center; gap: 6px; }
+  .hero-points svg { color: var(--success); }
+
+  .hero-preview { position: relative; }
+  .browser-frame {
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+  }
+  .browser-bar span {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--line-strong);
+  }
+  .browser-bar em {
+    margin-inline-start: 10px;
+    font-style: normal;
+    font-size: 11.5px;
+    color: var(--muted);
+    direction: ltr;
+  }
+  .browser-frame img { width: 100%; height: auto; display: block; }
+  .hero-float {
+    position: absolute;
+    inset-block-end: -18px;
+    inset-inline-start: -18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-md);
+  }
+  .hero-float-icon {
+    display: grid; place-items: center;
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: #e7f7ee;
+    color: #1faa53;
+  }
+  .hero-float strong { display: block; font-size: 13px; color: var(--ink); }
+  .hero-float span { font-size: 11.5px; color: var(--muted); }
+
+  .section { padding: 76px 0; }
+  .section-surface { background: var(--bg-soft); border-block: 1px solid var(--line); }
+  .section-head { max-width: 720px; margin-bottom: 40px; }
+  .section-head h2 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.02em; }
+  .section-head p { margin-top: 12px; color: var(--body); font-size: 16.5px; line-height: 1.8; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .compare-col { padding: 26px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+  .compare-col h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+  .compare-col ul { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .compare-col li { color: var(--body); font-size: 15px; line-height: 1.8; padding-inline-start: 16px; position: relative; }
+  .compare-col li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 11px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+  .compare-before h3 { color: var(--danger); }
+  .compare-after { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); background: var(--surface); }
+  .compare-after h3 { color: var(--accent); }
+  .compare-after li::before { background: var(--accent); }
+
+  .features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .feature {
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .feature:hover { border-color: var(--line-strong); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .feature-icon {
+    display: grid; place-items: center;
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .feature h3 { font-size: 15.5px; }
+  .feature p { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: step; }
+  .step {
+    position: relative;
+    padding: 26px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .step-num {
+    position: absolute;
+    inset-block-start: 20px;
+    inset-inline-end: 22px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--line-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .step-icon {
+    display: grid; place-items: center;
+    width: 44px; height: 44px;
+    border-radius: 13px;
+    background: var(--ink);
+    color: var(--bg);
+    margin-bottom: 16px;
+  }
+  .step h3 { font-size: 17px; }
+  .step p { margin-top: 8px; color: var(--muted); font-size: 14.5px; line-height: 1.8; }
+
+  .preview-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+  .preview-copy h2 { font-size: clamp(26px, 3vw, 34px); }
+  .preview-copy p { margin-top: 14px; color: var(--body); font-size: 16px; line-height: 1.85; max-width: 48ch; }
+  .preview-list { margin: 22px 0 26px; display: flex; flex-direction: column; gap: 10px; }
+  .preview-list li { display: flex; align-items: center; gap: 9px; color: var(--ink-soft); font-size: 14.5px; }
+  .preview-list svg { color: var(--accent); }
+  .preview-shot { display: flex; justify-content: center; }
+  .preview-shot img {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    border-radius: 26px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .faq-wrap { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 48px; align-items: start; }
+  .section-head-start { margin-bottom: 0; }
+  .faq-list { display: flex; flex-direction: column; gap: 10px; }
+  .faq {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    padding: 16px 18px;
+  }
+  .faq summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 15px;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: '+';
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1;
+  }
+  .faq[open] summary::after { content: '−'; }
+  .faq p { margin-top: 10px; color: var(--body); font-size: 14.5px; line-height: 1.85; }
+
+  .cta-band { padding: 24px 0 8px; }
+  .cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+    padding: 40px;
+    border-radius: 24px;
+    background:
+      radial-gradient(700px 300px at 100% 0%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 70%),
+      var(--ink);
+    color: #fff;
+  }
+  .cta-inner h2 { color: #fff; font-size: clamp(24px, 3vw, 32px); }
+  .cta-inner p { color: #b9c4d8; margin-top: 8px; font-size: 15px; }
+  .cta-btn { background: #fff; color: var(--ink); border-color: #fff; }
+  .cta-btn:hover { background: #eef1f7; color: var(--ink); border-color: #eef1f7; }
+
+  @media (max-width: 1080px) {
+    .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-preview { max-width: 620px; }
+    .faq-wrap { grid-template-columns: 1fr; gap: 24px; }
+    .preview-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (max-width: 760px) {
+    .hero { padding: 32px 0 56px; }
+    .section { padding: 52px 0; }
+    .compare { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .hero-float { display: none; }
+    .cta-inner { padding: 28px; }
+    .cta-inner .btn { width: 100%; }
+  }
+  @media (max-width: 560px) {
+    .features { grid-template-columns: 1fr; }
+    .hero-actions .btn { width: 100%; }
+  }
+</style>

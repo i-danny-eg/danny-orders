@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/app.css';
+---
+
+<Base
+  title="ابدأ مجانًا — Danny Orders"
+  description="اعمل حساب محلك في Danny Orders في دقيقة، ونظّم طلبات واتساب من غير كارت بنكي."
+  noindex={true}
+>
+  <div id="auth-root" data-mode="signup">
+    <div class="auth-shell">
+      <div class="auth-card">
+        <div class="skeleton" style="height:34px;width:160px"></div>
+        <div class="skeleton" style="height:28px;width:60%"></div>
+        <div class="skeleton" style="height:46px"></div>
+        <div class="skeleton" style="height:46px"></div>
+        <div class="skeleton" style="height:46px"></div>
+        <div class="skeleton" style="height:52px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    import '../app/main.tsx';
+  </script>
+</Base>

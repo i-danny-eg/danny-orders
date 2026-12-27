@@ -1,0 +1,106 @@
+---
+import { Menu } from 'lucide-react';
+import { iconSvg } from '../lib/icon';
+
+const links = [
+  { href: '/#features', label: 'المميزات' },
+  { href: '/#how', label: 'كيف يعمل' },
+  { href: '/#faq', label: 'الأسئلة' },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Danny Orders">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="var(--ink)"></rect>
+        <path d="M10.5 8.5h6.1c4.7 0 8 3.2 8 7.5s-3.3 7.5-8 7.5h-6.1z" fill="var(--bg)"></path>
+        <rect x="13.9" y="12" width="2.1" height="8" fill="var(--ink)"></rect>
+      </svg>
+      <span class="brand-name">Danny <strong>Orders</strong></span>
+    </a>
+
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-ghost" href="/login">تسجيل الدخول</a>
+      <a class="btn btn-primary" href="/signup">ابدأ مجانًا</a>
+    </div>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="القائمة">
+      <Fragment set:html={iconSvg(Menu, 22)} />
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul>
+      {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      <li><a href="/login">تسجيل الدخول</a></li>
+      <li><a class="btn btn-primary btn-block" href="/signup">ابدأ مجانًا</a></li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    if (menu) menu.hidden = open;
+    toggle.innerHTML = open
+      ? '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
+      : '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: var(--header-h);
+  }
+  .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); }
+  .brand-name { font-size: 16.5px; font-weight: 500; }
+  .brand-name strong { font-weight: 700; }
+  .nav { display: flex; gap: 22px; margin-inline-start: 12px; }
+  .nav a { color: var(--body); font-size: 15px; font-weight: 500; }
+  .nav a:hover { color: var(--ink); }
+  .header-actions { display: flex; gap: 8px; margin-inline-start: auto; }
+  .nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px; height: 42px;
+    margin-inline-start: auto;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .mobile-menu {
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+    padding: 12px 24px 18px;
+  }
+  .mobile-menu ul { display: flex; flex-direction: column; gap: 4px; }
+  .mobile-menu a { display: block; padding: 10px 4px; color: var(--ink); font-weight: 500; }
+  .mobile-menu .btn { margin-top: 8px; }
+
+  @media (max-width: 860px) {
+    .nav, .header-actions { display: none; }
+    .nav-toggle { display: inline-flex; }
+  }
+</style>
