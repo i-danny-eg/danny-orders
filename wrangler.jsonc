@@ -8,6 +8,7 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*", "/app", "/app/*"]
   },
+  "send_email": [{ "name": "EMAIL" }],
   "durable_objects": {
     "bindings": [
       { "name": "CORE", "class_name": "CoreDB" },

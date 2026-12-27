@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { ApiError, cairoNow, normalizePhone, randomId, toPiastres, type AppContext } from '../lib';
+import { ApiError, cairoDateOf, cairoNow, normalizePhone, randomId, toPiastres, type AppContext } from '../lib';
 import { shopDb } from '../db';
 
 const orders = new Hono<AppContext>();
@@ -139,7 +139,17 @@ orders.post('/', async (c) => {
     throw new ApiError(400, 'invalid_input', parsed.error.issues[0]?.message ?? 'بيانات الطلب غير صحيحة');
   }
   const data = parsed.data;
-  const { iso, date } = cairoNow();
+
+  // Historical timestamps are only accepted with the seed key (used to build the demo shop).
+  const seedKey = c.env.SEED_KEY;
+  const suppliedDate = (body as any)?.created_at;
+  const isSeed = Boolean(seedKey) && c.req.header('x-seed-key') === seedKey && typeof suppliedDate === 'string';
+  const seededIso = isSeed ? new Date(suppliedDate) : null;
+  const validSeed = seededIso && !Number.isNaN(seededIso.getTime()) ? seededIso.toISOString() : null;
+
+  const now = cairoNow();
+  const iso = validSeed ?? now.iso;
+  const date = validSeed ? cairoDateOf(validSeed) : now.date;
   const id = randomId('ord');
   const total = data.qty * data.price + data.shipping;
 

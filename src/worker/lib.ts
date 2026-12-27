@@ -4,6 +4,9 @@ export type Env = {
   CORE: DurableObjectNamespace;
   SHOP: DurableObjectNamespace;
   ASSETS: Fetcher;
+  EMAIL?: SendEmail;
+  BREVO_API_KEY?: string;
+  SEED_KEY?: string;
 };
 
 export type Session = {

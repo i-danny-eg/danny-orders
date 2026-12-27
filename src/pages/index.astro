@@ -181,14 +181,17 @@ const jsonLd = {
               <span></span><span></span><span></span>
               <em>orders.dannyhub.cc.cd/app</em>
             </div>
-            <img
-              src="/app-preview-1.png"
-              width="1280"
-              height="720"
-              alt="شاشة Danny Orders: ملخص طلبات ومبيعات المحل"
-              loading="eager"
-              fetchpriority="high"
-            />
+            <picture>
+              <source media="(max-width: 720px)" srcset="/app-preview-mobile-1.png" width="390" height="844" />
+              <img
+                src="/app-preview-1.png"
+                width="1280"
+                height="720"
+                alt="شاشة Danny Orders: ملخص طلبات ومبيعات المحل"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </picture>
           </div>
           <div class="hero-float" aria-hidden="true">
             <span class="hero-float-icon"><MessageCircle size={16} /></span>

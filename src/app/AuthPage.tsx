@@ -10,8 +10,10 @@ const BENEFITS = [
   'ملخص يومي وشهري وملف Excel للطلبات',
 ];
 
-export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
+export default function AuthPage({ mode }: { mode: 'login' | 'signup' | 'forgot' | 'reset' }) {
   const isSignup = mode === 'signup';
+  const isForgot = mode === 'forgot';
+  const isReset = mode === 'reset';
 
   const [shopName, setShopName] = useState('');
   const [name, setName] = useState('');
@@ -21,6 +23,64 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   const [error, setError] = useState<string | null>(null);
   const [fieldError, setFieldError] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+
+  const [notice, setNotice] = useState<string | null>(null);
+  const [confirmPassword, setConfirmPassword] = useState('');
+
+  const submitForgot = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError(null);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) {
+      setFieldError({ email: 'اكتب إيميل صحيح.' });
+      return;
+    }
+    setFieldError({});
+    setBusy(true);
+    try {
+      const result = await api<{ message: string }>('/auth/forgot', {
+        method: 'POST',
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      setNotice(result.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'حصلت مشكلة. جرّب تاني.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const submitReset = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError(null);
+    const token = new URLSearchParams(window.location.search).get('token') ?? '';
+    if (!token) {
+      setError('لينك إعادة التعيين ناقص. اطلب لينك جديد من صفحة «نسيت كلمة المرور».');
+      return;
+    }
+    if (password.length < 8) {
+      setFieldError({ password: 'كلمة المرور ٨ حروف على الأقل.' });
+      return;
+    }
+    if (password !== confirmPassword) {
+      setFieldError({ confirm: 'كلمتين المرور مش زي بعض.' });
+      return;
+    }
+    setFieldError({});
+    setBusy(true);
+    try {
+      const result = await api<{ message: string }>('/auth/reset', {
+        method: 'POST',
+        body: JSON.stringify({ token, password }),
+      });
+      setNotice(result.message);
+      window.setTimeout(() => {
+        window.location.href = '/login';
+      }, 2200);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'حصلت مشكلة. جرّب تاني.');
+      setBusy(false);
+    }
+  };
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -62,9 +122,15 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
           <a href="/" className="auth-logo" aria-label="Danny Orders">
             <Logo size={34} />
           </a>
-          <h1>{isSignup ? 'ابدأ مجانًا' : 'تسجيل الدخول'}</h1>
+          <h1>{isSignup ? 'ابدأ مجانًا' : isForgot ? 'نسيت كلمة المرور' : isReset ? 'كلمة مرور جديدة' : 'تسجيل الدخول'}</h1>
           <p className="muted">
-            {isSignup ? 'اعمل حساب محلك في دقيقة واحدة، من غير كارت بنكي.' : 'ادخل على حساب محلك وشوف طلباتك.'}
+            {isSignup
+              ? 'اعمل حساب محلك في دقيقة واحدة، من غير كارت بنكي.'
+              : isForgot
+                ? 'اكتب إيميل الحساب وهنبعتلك لينك لإعادة تعيين كلمة المرور.'
+                : isReset
+                  ? 'اختار كلمة مرور جديدة لحساب محلك.'
+                  : 'ادخل على حساب محلك وشوف طلباتك.'}
           </p>
         </div>
 
@@ -75,6 +141,81 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
           </div>
         )}
 
+        {notice && (
+          <div className="notice notice-success" role="status">
+            <Check size={18} />
+            <p>{notice}</p>
+          </div>
+        )}
+
+        {isForgot && (
+          <form onSubmit={submitForgot} className="auth-form" noValidate>
+            <div className="field">
+              <label className="label" htmlFor="email">
+                إيميل الحساب <span className="req">*</span>
+              </label>
+              <input
+                id="email"
+                className="input"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="name@shop.com"
+                dir="ltr"
+                aria-invalid={Boolean(fieldError.email)}
+                autoComplete="email"
+              />
+              {fieldError.email && <span className="field-error">{fieldError.email}</span>}
+            </div>
+            <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={busy}>
+              {busy ? <span className="spinner" /> : null}
+              ابعت لينك إعادة التعيين
+              {!busy && <ArrowLeft size={18} />}
+            </button>
+          </form>
+        )}
+
+        {isReset && (
+          <form onSubmit={submitReset} className="auth-form" noValidate>
+            <div className="field">
+              <label className="label" htmlFor="password">
+                كلمة المرور الجديدة <span className="req">*</span>
+              </label>
+              <input
+                id="password"
+                className="input"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="٨ حروف على الأقل"
+                autoComplete="new-password"
+              />
+              {fieldError.password && <span className="field-error">{fieldError.password}</span>}
+            </div>
+            <div className="field">
+              <label className="label" htmlFor="confirm">
+                أكد كلمة المرور <span className="req">*</span>
+              </label>
+              <input
+                id="confirm"
+                className="input"
+                type="password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="اكتبها تاني"
+                autoComplete="new-password"
+              />
+              {fieldError.confirm && <span className="field-error">{fieldError.confirm}</span>}
+            </div>
+            <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={busy}>
+              {busy ? <span className="spinner" /> : null}
+              احفظ كلمة المرور
+              {!busy && <ArrowLeft size={18} />}
+            </button>
+          </form>
+        )}
+
+        {!isForgot && !isReset && (
         <form onSubmit={submit} className="auth-form" noValidate>
           {isSignup && (
             <>
@@ -129,9 +270,16 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
           </div>
 
           <div className="field">
-            <label className="label" htmlFor="password">
-              كلمة المرور <span className="req">*</span>
-            </label>
+            <div className="label-row">
+              <label className="label" htmlFor="password">
+                كلمة المرور <span className="req">*</span>
+              </label>
+              {!isSignup && (
+                <a className="label-link" href="/forgot">
+                  نسيت كلمة المرور؟
+                </a>
+              )}
+            </div>
             <div className="password-wrap">
               <input
                 id="password"
@@ -161,10 +309,19 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
             {!busy && <ArrowLeft size={18} />}
           </button>
         </form>
+        )}
 
         <p className="auth-switch">
-          {isSignup ? 'عندك حساب بالفعل؟' : 'لسه معملتش حساب؟'}{' '}
-          <a href={isSignup ? '/login' : '/signup'}>{isSignup ? 'تسجيل الدخول' : 'ابدأ مجانًا'}</a>
+          {isForgot || isReset ? (
+            <>
+              فاكر كلمة المرور؟ <a href="/login">تسجيل الدخول</a>
+            </>
+          ) : (
+            <>
+              {isSignup ? 'عندك حساب بالفعل؟' : 'لسه معملتش حساب؟'}{' '}
+              <a href={isSignup ? '/login' : '/signup'}>{isSignup ? 'تسجيل الدخول' : 'ابدأ مجانًا'}</a>
+            </>
+          )}
         </p>
 
         <p className="auth-terms">

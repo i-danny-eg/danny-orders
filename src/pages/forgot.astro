@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/app.css';
+---
+
+<Base
+  title="نسيت كلمة المرور — Danny Orders"
+  description="استرجع حساب محلك في Danny Orders: ابعت لينك إعادة تعيين كلمة المرور على إيميل الحساب."
+  noindex={true}
+>
+  <div id="auth-root" data-mode="forgot">
+    <div class="auth-shell">
+      <div class="auth-card">
+        <div class="skeleton" style="height:34px;width:160px"></div>
+        <div class="skeleton" style="height:28px;width:60%"></div>
+        <div class="skeleton" style="height:46px"></div>
+        <div class="skeleton" style="height:52px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    import '../app/main.tsx';
+  </script>
+</Base>

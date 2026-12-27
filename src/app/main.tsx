@@ -16,7 +16,8 @@ function boot() {
 
   const authRoot = document.getElementById('auth-root');
   if (authRoot) {
-    const mode = authRoot.dataset.mode === 'signup' ? 'signup' : 'login';
+    const raw = authRoot.dataset.mode;
+    const mode = raw === 'signup' || raw === 'forgot' || raw === 'reset' ? raw : 'login';
     createRoot(authRoot).render(
       <StrictMode>
         <AuthPage mode={mode} />

@@ -140,7 +140,13 @@ export default function Dashboard({ me }: { me: Me }) {
 
               {stats.series.every((d) => d.sales === 0) ? (
                 <div className="chart-empty">
-                  <p className="muted">لسه مفيش مبيعات الأسبوع ده.</p>
+                  <div className="empty-state" style={{ padding: '24px 8px' }}>
+                    <div className="empty-icon">
+                      <TrendingUp size={24} />
+                    </div>
+                    <h3>أول أسبوع لسه فاضي</h3>
+                    <p>أول ما تسجّل طلب، مبيعاته هتظهر هنا يوم بيوم.</p>
+                  </div>
                 </div>
               ) : (
                 <div className="chart" role="img" aria-label="مخطط مبيعات آخر سبعة أيام">
@@ -150,7 +156,10 @@ export default function Dashboard({ me }: { me: Me }) {
                       <div className="chart-col" key={day.date}>
                         <span className="chart-value">{day.sales > 0 ? formatMoney(day.sales) : ''}</span>
                         <div className="chart-bar-track">
-                          <div className="chart-bar" style={{ height: `${height}%` }} />
+                          <div
+                            className={`chart-bar${day.sales > 0 ? '' : ' is-empty'}`}
+                            style={{ height: day.sales > 0 ? `${height}%` : '6px' }}
+                          />
                         </div>
                         <span className="chart-label">{weekday.format(new Date(`${day.date}T12:00:00Z`))}</span>
                       </div>
