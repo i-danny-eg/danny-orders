@@ -215,6 +215,50 @@ auth.post('/login', async (c) => {
   });
 });
 
+/**
+ * One-tap demo: signs a visitor straight into the demo shop so they can try the
+ * product without a signup. The demo account owns only demo data.
+ */
+const DEMO_EMAIL = 'demo@dannyhub.cc.cd';
+
+auth.post('/demo', async (c) => {
+  const db = coreDb(c.env);
+  const row = await db
+    .prepare(
+      `SELECT u.id, u.email, u.name, u.shop_id, s.name AS shop_name, s.phone AS shop_phone,
+              s.default_shipping, s.onboarded
+       FROM users u JOIN shops s ON s.id = u.shop_id WHERE u.email = ?`
+    )
+    .bind(DEMO_EMAIL)
+    .first<{
+      id: string;
+      email: string;
+      name: string;
+      shop_id: string;
+      shop_name: string;
+      shop_phone: string;
+      default_shipping: number;
+      onboarded: number;
+    }>();
+
+  if (!row) throw new ApiError(503, 'demo_unavailable', 'النسخة التجريبية مش متاحة دلوقتي. جرّب تاني بعد شوية.');
+
+  const token = await createSession(db, row.id, row.shop_id);
+  setSessionCookie(c, token);
+
+  return c.json({
+    demo: true,
+    user: { id: row.id, email: row.email, name: row.name },
+    shop: {
+      id: row.shop_id,
+      name: row.shop_name,
+      phone: row.shop_phone,
+      default_shipping: row.default_shipping,
+      onboarded: row.onboarded,
+    },
+  });
+});
+
 const forgotSchema = z.object({ email: emailSchema });
 
 auth.post('/forgot', async (c) => {

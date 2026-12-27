@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/app.css';
+---
+
+<Base
+  title="جرّب Danny Orders — نسخة تجريبية"
+  description="افتح نسخة تجريبية جاهزة فيها محل وطلبات، من غير تسجيل ومن غير كلمة مرور."
+  noindex={true}
+>
+  <div class="auth-shell">
+    <div class="auth-card" style="text-align:center">
+      <h1 style="font-size:20px;margin:0 0 10px">بنجهّزلك النسخة التجريبية…</h1>
+      <p style="margin:0 0 18px;color:var(--text-muted);font-size:14.5px;line-height:1.8">
+        ثانية واحدة وهتفتح على محل جاهز فيه طلبات، تقدر تجرّب عليه براحتك.
+      </p>
+      <a class="btn btn-primary" href="/app" id="demo-fallback" hidden>افتح النسخة التجريبية</a>
+      <noscript>
+        <a class="btn btn-primary" href="/app">افتح النسخة التجريبية</a>
+      </noscript>
+    </div>
+  </div>
+
+  <script>
+    (async () => {
+      try {
+        const res = await fetch('/api/auth/demo', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: '{}',
+        });
+        if (!res.ok) throw new Error('demo_failed');
+        window.location.replace('/app');
+      } catch {
+        const fallback = document.getElementById('demo-fallback') as HTMLAnchorElement | null;
+        if (fallback) {
+          fallback.hidden = false;
+          fallback.textContent = 'النسخة التجريبية مش متاحة دلوقتي — اضغط لتجربة الدخول';
+          fallback.href = '/login';
+        }
+      }
+    })();
+  </script>
+</Base>
