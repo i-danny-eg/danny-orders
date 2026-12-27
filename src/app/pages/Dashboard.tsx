@@ -99,7 +99,7 @@ export default function Dashboard({ me }: { me: Me }) {
             <StatCard
               label="طلبات النهاردة"
               value={String(stats.today.orders)}
-              hint={stats.today.orders === 1 ? 'طلب واحد' : `${stats.today.orders} طلب`}
+              hint={stats.today.orders === 1 ? 'طلب واحد' : `${stats.today.orders} طلبات`}
               icon={<ShoppingBag size={18} />}
               tone="accent"
             />
@@ -112,7 +112,7 @@ export default function Dashboard({ me }: { me: Me }) {
             <StatCard
               label="مبيعات الشهر"
               value={formatMoney(stats.month.sales)}
-              hint={`${stats.month.orders} طلب الشهر ده`}
+              hint={stats.month.orders === 1 ? 'طلب واحد الشهر ده' : `${stats.month.orders} طلبات الشهر ده`}
               icon={<TrendingUp size={18} />}
             />
             <StatCard
